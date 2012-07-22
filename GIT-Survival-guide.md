@@ -9,7 +9,7 @@ The proper way to switch to a branch that is not master is as follows:
 
 We can achieve this with a single command
 
-`git branch -b 2.1.x origin/2.1.x`
+`git checkout -b 2.1.x origin/2.1.x`
 ## Reverting
 I just learned that if you have some changes in your working tree that you want to get rid of, you don't type 'git revert' like you might guess. No, that's what cvs, subversion, mercurial, and bazaar (to name a few) use revert to mean, but not git. With git, revert is used to undo actual commits. Thankfully, you can undo your revert with another 'git revert', I just learned. So let me repeat to be clear, if you have changes to your working files that you want to abandon, DO NOT do this:
 
