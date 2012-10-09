@@ -1,5 +1,5 @@
 The goal of this proposal is simple but interesting. 
-We have been asked to try and give access not only to pixel values during a GetFeatureInfo but also to the additional attributes of the assocaite record from the underlying mosaic index. 
+We have been asked to try and give access not only to pixel values during a GetFeatureInfo but also to the additional attributes of the associate record from the underlying mosaic index. 
 This is of course challenging, as an instance:
 1. we need to minimize the number of requests to reduce or eliminate the impact on performances
 2. we shall not show the FID and geometry coming from the index
