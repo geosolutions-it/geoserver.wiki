@@ -72,3 +72,78 @@ child = {"type": "string", "description": "A childs name", "min": 0, "max": 10}
 welcome = {"type": "string", "description": "A welcome message"}
 goodbye = {"type": "string", "description": "A goodbye message"}
 ```
+
+## Configure the XMPP stack
+In order to successfully test the XMPP plugin for the Remote Client, it is necessary to setup and configure an XMPP server and to deploy the Service.py wrapper for a remote script.
+
+### Install and configure the XMPP Server
+The OpenFire XMPP Server from Ignite Realtime is a very goor choice for an Open Source XMPP implementation. It is developed in Java, and therefore is cross-plataform, and widely used and stable.
+The installation of the package is quick and easy on every platform. On Linux you can find the packages available directly from the official distributions. In Windows is available a easy installer which configures the XMPP Server folder automatically.
+
+The distribution package can be found here [Ignite Realtime OpenFire XMPP Server](http://www.igniterealtime.org/projects/openfire/)
+
+The installation requires a connection to a DB, MySQL by default. Once the OpenFire has been installed, start the service. Access to the OpenFire administration console through the browser. By default the management GUI starts at port 9090
+
+![](http://demo.geo-solutions.it/share/OpenFire%20-%20Login.png)
+
+Go to the _"Server Certificates"_ menu item, and generate the security certificated for the Server. This passage is important in order to allow the Service.py to authenticate and be trusted by the server. Those certificates must be exported and loaded into the trusted certificated of the JVM used to run GeoServer later. This procedure is detailed on the next sections.
+
+![](http://demo.geo-solutions.it/share/OpenFire%20-%20Certs.png)
+
+Now move to the _"Group Chat"_ tab item. Assign a name to the service and note it. The same name must be provided into the configuration fo both GeoServer WPS Remote module and Service.py.
+
+![](http://demo.geo-solutions.it/share/OpenFire%20-%20GroupChat%20Service.png)
+
+The next step is to create three rooms, the _management_ room, the _default_ room and a service room which may have a custom name (in the sample below _geosolutions_). Those names must also be specified in the services configurations.
+
+![](http://demo.geo-solutions.it/share/OpenFire%20-%20GroupChat%20Rooms.png)
+
+The XMPP server configuration is done, at least for a simple demo. It is possible that the setup requires more work on certain systems. For instance it is possible that the service ports are not available and therefore must be changed and it's also possible that the system has some specific security constraints.
+
+### Export the OpenFire certificates
+This procedure is necessary in order to allow the GeoServer JVM to communicate with the XMPP Server secured connection.
+
+In order to export the certificates run the following command on the OpenFire machine
+
+```
+/opt/openfire/resources/security
+
+/opt/openfire/jre/bin/keytool -list -keystore keystore
+/opt/openfire/jre/bin/keytool -export -alias whale.nurc.nato.int_rsa -file whale.nurc.nato.int_rsa -keystore keystore
+/opt/openfire/jre/bin/keytool -export -alias whale.nurc.nato.int_dsa -file whale.nurc.nato.int_dsa -keystore keystore
+```
+
+**NOTICE** that by default the password of the _keystore_ is `changeit` unless someone has modified it.
+
+On the GeoServer machine run the following commands
+
+```
+keytool -import -alias whale.nurc.nato.int_dsa -file whale.nurc.nato.int_dsa -keystore $JAVA_HOME\jre\lib\security\cacerts
+keytool -import -alias whale.nurc.nato.int_rsa -file whale.nurc.nato.int_rsa -keystore $JAVA_HOME\jre\lib\security\cacerts
+```
+
+**NOTICE** that the certificates must be imported into the _cacerts_ of the JDK used to run GeoServer.
+
+### Finalizing the configuration and startup the Service.py
+The setup of the service is almost done. The final steps are to modify the `.config` files of the Service.py service accordingly to the OpenFire XMPP Server setup. The same must be done for the `applicationContext.xml` file of the GeoServer _**wps-remote**_ module.
+
+Once the configuration is done, start the Service.py with
+
+```
+python service.py -r
+```
+
+![](http://demo.geo-solutions.it/share/OpenFire%20-%20Service.py.png)
+
+### Run GeoServer and execute the process
+Start GeoServer. On the WPS Processes list should be possible to find the _default:Service_ Process.
+
+![](http://demo.geo-solutions.it/share/OpenFire%20-%20GeoServer%20WPS.png)
+
+Providing the inputs and running the _Execute Process_ should start the remote processing
+
+![](http://demo.geo-solutions.it/share/OpenFire%20-%20Service%20Run%20Start.png)
+
+The picture above shows the script running on the remote machine, and the following one shows the outcomes reported by GeoServer through the WPS Protocol
+
+![](http://demo.geo-solutions.it/share/OpenFire%20-%20Service%20Run%20Completed.png)
