@@ -9,6 +9,12 @@ What we call here _remote process_ can be almost anything running some algorythm
 
 Going back to the picture, and the implementation of a remote client provided with the module, the remote processes operations are managed by a _**Service.py**_ Python script which is able to communicate thrgout the XMPP protocol following a simple contract. The Service.py resides into the remote machine and is able to send a presentation of the remote process through an XMPP message by JSON-encoding into the body the process inputs/outputs parameter descriptors along with their type. On the GeoServer side the WPS Remote module automatically recognizes and load and XMPP implementation of the RemoteClient. The client is able to ask for new available services, unmarshall their inputs and outputs and allow the RemoteProcessFactory to automatically create the appropriate WPS Process wrapper. At execution time, the new Process is able to interact with the RemoteClient plugin implementation in order to send a request to the Service.py, follow the status of the remote process and get the outputs at the end.
 
+### WPS Remote Package UML schema
+
+![](http://demo.geo-solutions.it/share/cmre/OAAOnDemand/WPS%20Remote%20Package.png)
+
+[UML schema](http://demo.geo-solutions.it/share/cmre/OAAOnDemand/WPS%20Remote%20Package.png)
+
 ## Summarizing
 The proposed improvement provides a GeoServer ProcessFactory capable of discovering remote executables at runtime through XMPP and dynamically turn them into new WPS Processes. It will also act as an orchestrator for remote executables, taking advantage of the XMPP Server in order to orchestrate the interactions between them and the GeoServer WPS which has invoked them remotely.
 
