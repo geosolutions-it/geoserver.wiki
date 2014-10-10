@@ -13,7 +13,7 @@ Going back to the picture, and the implementation of a remote client provided wi
 
 ![](http://demo.geo-solutions.it/share/cmre/OAAOnDemand/WPS%20Remote%20Package.png)
 
-[UML schema](http://demo.geo-solutions.it/share/cmre/OAAOnDemand/WPS%20Remote%20Package.png)
+[Class Diagram](http://demo.geo-solutions.it/share/cmre/OAAOnDemand/WPS%20Remote%20Package.png)
 
 ## Summarizing
 The proposed improvement provides a GeoServer ProcessFactory capable of discovering remote executables at runtime through XMPP and dynamically turn them into new WPS Processes. It will also act as an orchestrator for remote executables, taking advantage of the XMPP Server in order to orchestrate the interactions between them and the GeoServer WPS which has invoked them remotely.
