@@ -1,7 +1,7 @@
 # GSIP 184 - Support for Layer Groups on Geofence
 
 ## Overview
-The purpose of this proposal is to add Layers Group security support already available on Geoserver default access manager on GeoFence plugin.
+The purpose of this proposal is to add layers groups security support, as it is currently available in GeoServer, to [Geofence integrated plugin](https://docs.geoserver.org/latest/en/user/extensions/geofence-server/index.html). This implies that Geofence will need to be extended to support layer groups and Geofence integrated plugin UI extended to support the new options.
 
 ### Proposed By
 
@@ -9,7 +9,7 @@ Fernando Miño
 
 ### Assigned to Release
 
-This proposal is for GeoServer 2.17-beta.
+This proposal is for GeoServer 2.17-beta, and to backport to 2.16.2 after the one month cool-down.
 
 ### State
 
@@ -21,9 +21,17 @@ This proposal is for GeoServer 2.17-beta.
 
 ### Motivation
 
+Allow Geofence advanced security capabilities to be used on layer groups.
+
 ## Proposal
 
 Functionality from [GSIP-152](https://github.com/geoserver/geoserver/wiki/GSIP-152) should be replicated on Geofence plugin allowing to have restriction rules and spatial filters for workspace and Global layer groups.
+
+NUNO: THE PARAGRAPH ABOVE NEEDS TO BE REWROTE, AND THE LIST OF LAYERGROUPS SECURITY FUNCTIONALITIES THAT WILL BE IMPLEMENTED IN GEOFENCE EXPLICITLY LISTED.
+
+## Changes in Geofence
+
+## Changes in GeoServer Geofence integrated plugin 
 
 On Geofence code, Layer Group access check should be implemented on method:
 * https://github.com/geoserver/geoserver/blob/master/src/extension/geofence/src/main/java/org/geoserver/geofence/GeofenceAccessManager.java#L258
