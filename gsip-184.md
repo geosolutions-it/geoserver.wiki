@@ -23,7 +23,7 @@ This proposal is for GeoServer 2.17-beta.
 
 ## Proposal
 
-Functionality from GSIP 152 should be replicated on Geofence plugin allowing to have restriction rules and spatial filters for workspace and Global layer groups.
+Functionality from [GSIP-152](https://github.com/geoserver/geoserver/wiki/GSIP-152) should be replicated on Geofence plugin allowing to have restriction rules and spatial filters for workspace and Global layer groups.
 
 On Geofence code, Layer Group access check should be implemented on method:
 * https://github.com/geoserver/geoserver/blob/master/src/extension/geofence/src/main/java/org/geoserver/geofence/GeofenceAccessManager.java#L258
