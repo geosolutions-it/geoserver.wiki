@@ -21,7 +21,7 @@ This proposal is for GeoServer 2.17-beta, and to backport to 2.16.2 after the on
 
 ### Motivation
 
-Allow Geofence advanced security capabilities to be used on layer groups.
+Allow Geofence advanced security capabilities to be used on layer groups, for example the spatial filtering.
 
 ## Proposal
 
