@@ -25,7 +25,7 @@ Allow Geofence advanced security capabilities to be used on layer groups, for ex
 
 ## Proposal
 
-Functionality from [Geoserver Layer security](https://docs.geoserver.org/latest/en/user/security/layer.html) should be replicated on Geofence plugin allowing to have restriction rules and spatial filters for workspace and Global layer groups.
+Functionality from [Geoserver Layer security](https://docs.geoserver.org/latest/en/user/security/layer.html) should be reused on Geofence plugin allowing to have restriction rules and spatial filters for inside-workspace Layer Groups and global Layer Groups.  To achieve this some refactoring will be done to make the layer-groups security code reusable by Geofence (and other resource managers).
 
 Taking into account the behavior for access on Layer Groups already available on Geoserver, all these behavior should be respected on Geofence Layer Groups support work, this means Layer Groups security behavior should apply the following rules defining relationships between the security of a layer group and the one of its underlying layers:
 
