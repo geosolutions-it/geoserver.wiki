@@ -25,11 +25,27 @@ Allow Geofence advanced security capabilities to be used on layer groups, for ex
 
 ## Proposal
 
-Functionality from [GSIP-152](https://github.com/geoserver/geoserver/wiki/GSIP-152) should be replicated on Geofence plugin allowing to have restriction rules and spatial filters for workspace and Global layer groups.
+Functionality from [Geoserver Layer security](https://docs.geoserver.org/latest/en/user/security/layer.html) should be replicated on Geofence plugin allowing to have restriction rules and spatial filters for workspace and Global layer groups.
 
-NUNO: THE PARAGRAPH ABOVE NEEDS TO BE REWROTE, AND THE LIST OF LAYERGROUPS SECURITY FUNCTIONALITIES THAT WILL BE IMPLEMENTED IN GEOFENCE EXPLICITLY LISTED.
+Taking into account the behavior for access on Layer Groups already available on Geoserver, all these behavior should be respected on Geofence Layer Groups support work, this means Layer Groups security behavior should apply the following rules defining relationships between the security of a layer group and the one of its underlying layers:
+
+|Mode|Public behavior|Restricted behavior|
+|---|---|---|
+|*Single*|Looks like a stand-alone layer, can be requested directly and acts as an alias for a layer list. Layers are also visible at root level|Does not control layer access at all|
+|*Named tree*|Contained layers are visible as children in the capabilities document, the name can be used as a shortcut to request all layers.|Restricting access to the group restricts also the contained layers, unless another "tree" group allows access to the same layer|
+|*Container tree*|Same as "named tree", but does not have a name published in the capabilities document and thus cannot be requested directly|Same as "named tree"   |
+|*Earth observation tree*|Same as "named tree", but has a special layer configured that will be returned if the group is called by name, instead of the layers contained in it.|Same as "named tree"|
+|*Opaque container*|The group is published as a stand alone layer in the capabilities tree, the layers in it are not showing up in the capabilities document unless also contained in a "tree" group type. The layers are also not accessible via GetMap/GetFeatureInfo calls.| Same as public, the layers in the layergroup are not available for access by themselves, but only as part of the group (unless also contained in another tree mode group allowing access to them).|
+
+For this we should check Layer Group rules when a Layer is requested on WMS to compute the extra access logic described in base to its parent Layer Group.
+
+On user interface the only addition is the possibility of selecting a Layer Group in the Layer selector. The user will be able to enter the desired spatial filter directly from GeoServer integrated GeoFence web UI as usual:
+
+![ui](https://user-images.githubusercontent.com/1590542/38144038-146b16d4-343b-11e8-9b6a-82b38f645d5e.png "GeoFence UI")
 
 ## Changes in Geofence
+
+We will need to adapt WorkspacesManagerServiceImpl for getting also LayerGroups from Geoserver and the UI for supporting global scope (no workspace) Layer groups.
 
 ## Changes in GeoServer Geofence integrated plugin 
 
@@ -41,18 +57,6 @@ We should make sure requests rules like spatial filters are correctly applied to
 
 In Rule persistence class (org.geoserver.geofence.core.model.Rule) both fields layer and workspace are String typed so there is no restriction for declaring and persisting a global (no workspace attached) layer group. 
 Also the LayerType enum (org.geoserver.geofence.core.model.enums.LayerType) already supports the LAYERGROUP type for using on LayerDetails entity.
-
-Take into account the behavior for access on Layer Groups already available on Geoserver, all these behavior should be respected on Geofence Layer Groups support work, this means including functionality included on GSIP 152 and 153:
-
-|Mode|Public behavior|Restricted behavior|
-|---|---|---|
-|*Single*|Looks like a stand-alone layer, can be requested directly and acts as an alias for a layer list. Layers are also visible at root level|Does not control layer access at all|
-|*Named tree*|Contained layers are visible as children in the capabilities document, the name can be used as a shortcut to request all layers.|Restricting access to the group restricts also the contained layers, unless another "tree" group allows access to the same layer|
-|*Container tree*|Same as "named tree", but does not have a name published in the capabilities document and thus cannot be requested directly|Same as "named tree"   |
-|*Earth observation tree*|Same as "named tree", but has a special layer configured that will be returned if the group is called by name, instead of the layers contained in it.|Same as "named tree"|
-|*Opaque container*|The group is published as a stand alone layer in the capabilities tree, the layers in it are not showing up in the capabilities document unless also contained in a "tree" group type. The layers are also not accessible via GetMap/GetFeatureInfo calls.| Same as public, the layers in the layergroup are not available for access by themselves, but only as part of the group (unless also contained in another tree mode group allowing access to them).|
-
-For this we should check Layer Group rules when a Layer is requested on WMS to compute the extra access logic described in base to its parent Layer Group.
 
 Geofence UI wise we would need:
 - To list and let the user to select available Layer Groups (in the same select component where Layers are listed), so geoserver-internal and standalone UI controllers will need to change for supporting this, with the unique difference that Layer Groups can be at global scope (no workspace).
