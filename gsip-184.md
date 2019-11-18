@@ -29,6 +29,21 @@ Functionality from [Geoserver Layer security](https://docs.geoserver.org/latest/
 
 Taking into account the behavior for access on Layer Groups already available on Geoserver, all these behavior should be respected on Geofence Layer Groups support work, this means Layer Groups security behavior should apply the following rules defining relationships between the security of a layer group and the one of its underlying layers:
 
+General rules for layer security:
+
+- Each entry must have a unique combination of workspace, layer, and permission values.
+- If a permission at the global level is not specified, global permissions are assumed to allow read/write access.
+- If a permission for a workspace is not specified, it inherits permissions from the global specification.
+- If a permission for a layer is not specified, it inherits permissions from its workspace specification in all protocols except WMS (where layer groups rules play a role, see below).
+- If a user belongs to multiple roles, the least restrictive permission they inherit will apply.
+
+For WMS, layers will be also secured by considering their containing layer groups. In particular:
+
+- Rules with Single layer groups only affect the group itself, but not its contents. Single mode is considered just an alias for a list of layers, with no containment.
+- Rules with other types of groups (Named tree, Container tree, Earth Observation tree) also affect contained layers and nested layer groups. If the group is not accessible, the layers and groups contained in that group will not be accessible either.. The only exception is when another layer group which is accessible contains the same layer or nested group, in that case the layers they will show up under the allowed groups.
+- Workspace rules gets precedence over global layer group ones when it comes to allow access to layers.
+- Layer rules get precedence over all layer group rules when it comes to allow access to layers.
+
 |Mode|Public behavior|Restricted behavior|
 |---|---|---|
 |*Single*|Looks like a stand-alone layer, can be requested directly and acts as an alias for a layer list. Layers are also visible at root level|Does not control layer access at all|
@@ -37,7 +52,7 @@ Taking into account the behavior for access on Layer Groups already available on
 |*Earth observation tree*|Same as "named tree", but has a special layer configured that will be returned if the group is called by name, instead of the layers contained in it.|Same as "named tree"|
 |*Opaque container*|The group is published as a stand alone layer in the capabilities tree, the layers in it are not showing up in the capabilities document unless also contained in a "tree" group type. The layers are also not accessible via GetMap/GetFeatureInfo calls.| Same as public, the layers in the layergroup are not available for access by themselves, but only as part of the group (unless also contained in another tree mode group allowing access to them).|
 
-For this we should check Layer Group rules when a Layer is requested on WMS to compute the extra access logic described in base to its parent Layer Group.
+For this we should check Layer Group rules when a Layer is requested on WMS to compute the extra access logic described in base to its parent Layer Group. Also each layer of the layer groups must be evaluated separately and filtered accordingly on Layer Group request.
 
 On user interface the only addition is the possibility of selecting a Layer Group in the Layer selector. The user will be able to enter the desired spatial filter directly from GeoServer integrated GeoFence web UI as usual:
 
