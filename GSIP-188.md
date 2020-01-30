@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a proposal for adding a new layer configuration option for marking attributes as hidden for read and write operations, and only available for filtering.
+This is a proposal for adding a new layer configuration option for marking attributes as hidden for read and write operations, and only available for filtering. This new option will work for both complex and simple features.
 
 ### Proposed By
 
