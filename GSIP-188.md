@@ -10,7 +10,9 @@ Fernando Miño
 
 ### Assigned to Release
 
-This proposal is for GeoServer 2.16.3
+This proposal is for:
+* GeoServer 2.17-RC
+* GeoServer 2.16.3
 
 ### State
 
