@@ -7,6 +7,7 @@ This is a proposal for adding a new layer configuration option for marking attri
 ### Proposed By
 
 Fernando Miño
+Nuno Oliveira
 
 ### Assigned to Release
 
