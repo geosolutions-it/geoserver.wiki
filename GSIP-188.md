@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a proposal for adding a new layer configuration option for marking attributes as hidden for read and write operations, and only available for filtering. This new option will work for both complex and simple features.
+This is a proposal for adding a new layer configuration option for marking attributes as hidden for read and write operations, and only available for filtering or rendering. This new option will work for both complex and simple features.
 
 ### Proposed By
 
@@ -25,10 +25,10 @@ This proposal is for:
 
 ### Motivation
 
-I would like to propose adding a per-layer configuration option for hiding attributes from output responses and writing (transactions) but having them available for filtering, this will work on both: simple and complex features.
+I would like to propose adding a per-layer configuration option for hiding attributes from output responses and writing (transactions) but having them available for filtering and rendering, this will work on both simple and complex features.
 
-This will become really useful on some interesting scenarios like:
-- Layer definition CQL filtering on hidden attribute on alias-named layer (republished) without output the filter-attribute on output responses or modifying it.
+A few uses cases where having this option will come handy:
+- Layer definition using CQL filtering on hidden attribute on alias-named layer (republished) without output the filter-attribute on output responses or modifying it.
 - Allow users create a layer with filtering capabilities over some attributes but unable to modify them.
 
 ## Proposal
