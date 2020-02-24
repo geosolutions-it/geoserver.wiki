@@ -5,11 +5,11 @@ A new SPI interface that will evaluate external HTTP/HTTPS requests used to acce
 
 ### Proposed By
 
-Nuno Oliveria
+Imran Rajjad
 
 ### Assigned to Release
 
-This proposal is for GeoServer 2.16.3
+This proposal is for GeoServer 2.17.0 and 2.16.3
 
 ### State
 
