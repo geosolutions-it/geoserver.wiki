@@ -2,7 +2,7 @@
 
 ## Overview
 
-A schemaless feature will not have a schema defined upfront, each feature read from the datastore may have a different set of attributes.
+A schemaless feature will not have a schema defined upfront, each feature read from the datastore may have a different set of attributes ...
 
 ### Proposed By
 
