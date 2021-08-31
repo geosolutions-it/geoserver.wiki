@@ -39,7 +39,8 @@ The currently available list of layers and styles, defining a layer group, will 
 
 UI wise in the Publishing tab a new section will allow defining such configurations. The new UI component will show a table with a list of existing configuration with buttons to add and delete them.
 On addition/modification a table as the one already being used for normal configuration will be provided allowing selecting drawing order and layer styles.
-
+#### UI Mock
+![](https://github.com/taba90/images/blob/master/LayerGroupStyle.png)
 ### Backwards Compatibility
 
 
