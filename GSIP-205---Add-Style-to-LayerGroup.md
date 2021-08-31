@@ -28,14 +28,14 @@ The new feature will ineed allow any OGC compliant client to choose among new se
 
 
 ## Proposal
-# Configuration Changes
+### Configuration Changes
 We propose to add a new property as a List of LayerGroupStyle. A LayerGroupStyle will have a name and a list of layers and styles (each one applying to a layer). 
 The currently available list of layers and styles, defining a layer group, will be kept as the default, while the new ones will be used in case the styles parameter values match one of the named configuration. In this way we don't modify the existing properties constituting the LayerGroup representation.
  As a result `[LayerGroupInfo](https://github.com/geoserver/geoserver/blob/b76bba7178d3505cd45e318e659c3b32faee4b5e/src/main/src/main/java/org/geoserver/catalog/LayerGroupInfo.java#L17)`interface will need to be modified to add:
 * Getter and setter for the new property
 * New methods `layers(String styleName)` and `styles(String styleName)` in order to retrieve layers and styles according to a named configuration.
 
-# UI Changes
+### UI Changes
 
 UI wise in the Publishing tab a new section will allow defining such configurations. The new UI component will show a table with a list of existing configuration with buttons to add and delete them.
 On addition/modification a table as the one already being used for normal configuration will be provided allowing selecting drawing order and layer styles.
