@@ -35,14 +35,25 @@ The currently available list of layers and styles, defining a layer group, will 
 * Getter and setter for the new property
 * New methods `layers(String styleName)` and `styles(String styleName)` in order to retrieve layers and styles according to a named configuration.
 
+Moreover modifications to the following classes are foreseen:
+
+* [XStreamPersister](https://github.com/geoserver/geoserver/blob/a07803b77257772501a309d6e7393b90f2cae8ac/src/main/src/main/java/org/geoserver/config/util/XStreamPersister.java) to handle the new configuration objects marshalling and unmarshalling.
+* [GetMapKvpRequestReader](https://github.com/geoserver/geoserver/blob/c845b9d8702790f279bde9de042e3b3e7ec64bf0/src/wms/src/main/java/org/geoserver/wms/map/GetMapKvpRequestReader.java#L520) to resolve the style names to the proper group style/configuration.
+* [LayerGroupHandler](https://github.com/geoserver/geoserver/blob/4b6bcccb5157923d561cdbe52d1aa1f0d1774cf1/src/main/src/main/java/org/geoserver/catalog/LayerGroupHelper.java#L40) addition of some utility methods to retrieve the layers and styles from a configuration.
+
 ### UI Changes
 
 UI wise in the Publishing tab a new section will allow defining such configurations. The new UI component will show a table with a list of existing configuration with buttons to add and delete them.
 On addition/modification a table as the one already being used for normal configuration will be provided allowing selecting drawing order and layer styles.
 #### UI Mock
 ![](https://github.com/taba90/images/blob/master/LayerGroupStyle.png)
-### Backwards Compatibility
 
+### REST Api
+
+The List<LayerGroupStyle> property will be optional  and none of the preexisting properties will be modified.
+
+### Backwards Compatibility
+Even if a core configuration object will be modified, the new configuration properties will be optional, thus the modification is backward compatible.
 
 ## Feedback
 
