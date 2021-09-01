@@ -3,6 +3,7 @@
 ## Overview
 
 This is a proposal for adding a notion of Style to LayerGroups. By style is meant not an sld but different named configurations, comprising different sets of styles and eventually layers, in addition to the default one. From a client point of view this will be like choosing a different style for a layer through the `styles `parameter in `GetMap ` operations.
+The functionality will be available for layer group with mode SINGLE or OPAQUE only, since TREE Groups can have show only one tree in capabilities.
 
 ### Proposed By
 
@@ -41,10 +42,12 @@ Moreover modifications to the following classes are foreseen:
 * [GetMapKvpRequestReader](https://github.com/geoserver/geoserver/blob/c845b9d8702790f279bde9de042e3b3e7ec64bf0/src/wms/src/main/java/org/geoserver/wms/map/GetMapKvpRequestReader.java#L520) to resolve the style names to the proper group style/configuration.
 * [LayerGroupHandler](https://github.com/geoserver/geoserver/blob/4b6bcccb5157923d561cdbe52d1aa1f0d1774cf1/src/main/src/main/java/org/geoserver/catalog/LayerGroupHelper.java#L40) addition of some utility methods to retrieve the layers and styles from a configuration.
 * WMS GetCapabilities translators will be modified to list the named configurations as styles of a layer group.
+* GetLegendGraphic will need to be modified. In particular the new styles/configurations will need to be handled properly in the GetLegendGraphicKvpParser when retrieving [https://github.com/geoserver/geoserver/blob/c845b9d8702790f279bde9de042e3b3e7ec64bf0/src/wms/src/main/java/org/geoserver/wms/legendgraphic/GetLegendGraphicKvpReader.java#L176](layers) and [styles](https://github.com/geoserver/geoserver/blob/c845b9d8702790f279bde9de042e3b3e7ec64bf0/src/wms/src/main/java/org/geoserver/wms/legendgraphic/GetLegendGraphicKvpReader.java#L489).
+* GetFeatureInfo support should not require any additional modification since the [GetFeatureInfoKvpReader extends the GetMap one](https://github.com/geoserver/geoserver/blob/4f04d65c4bef761d20666bf600ffb550d8010925/src/wms/src/main/java/org/geoserver/wms/featureinfo/GetFeatureInfoKvpReader.java#L38).
 
 ### UI Changes
 
-UI wise in the Publishing tab a new section will allow defining such configurations. The new UI component will show a table with a list of existing configuration with buttons to add and delete them.
+UI wise in the Publishing tab a new section will allow defining such configurations if selected mode is SINGLE or OPAQUE. The new UI component will show a table with a list of existing configuration with buttons to add and delete them.
 On addition/modification a table, as the one already being used for normal configuration, will be provided allowing selecting drawing order, layer, styles.
 #### UI Mock
 ![](https://github.com/taba90/images/blob/master/LayerGroupStyle.png)
