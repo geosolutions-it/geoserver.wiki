@@ -54,7 +54,7 @@ We have foressen two possible way to organize the UI section.
 The new UI component will show a table with a list of existing configuration with buttons to add and delete them. By clicking on the name the style/configuration will be available for editing.
 On addition/modification a table, as the one already being used for normal configuration, will be provided allowing selecting drawing order, layer, styles.
 ##### UI Mock
-![](https://github.com/taba90/images/blob/master/LayerGroupStyle.png)
+![](https://github.com/taba90/images/blob/master/LayerGroupStyle1.png)
 
 #### Option 2
 The new UI component will show only a list of sequential table each one showing the style/configuration, each one allowing to select drawing order, layer and styles.
