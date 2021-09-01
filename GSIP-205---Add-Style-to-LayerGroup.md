@@ -36,7 +36,19 @@ public class LayerGroupStyle {
    private String name;
    private List<PublishedInfo> publishable;
    private List<StyleInfo> styles;
+   
+   // getters and setters for class attributes.
    ...
+
+   // returns the list of all layers comprising also those contained in nested groups.
+   public List<LayerInfo> layers(){
+      ...
+   }
+   
+   // returns the list of styles for rendering.
+   public List<StyleInfo> styles(){
+      ...
+   }
 }
 ```
 
