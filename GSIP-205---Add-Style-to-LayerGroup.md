@@ -47,10 +47,21 @@ Moreover modifications to the following classes are foreseen:
 
 ### UI Changes
 
-UI wise in the Publishing tab a new section will allow defining such configurations if selected mode is SINGLE or OPAQUE. The new UI component will show a table with a list of existing configuration with buttons to add and delete them.
+UI wise in the Publishing tab a new section will allow defining such configurations if selected mode is SINGLE or OPAQUE. 
+We have foressen two possible way to organize the UI section.
+
+#### Option 1
+The new UI component will show a table with a list of existing configuration with buttons to add and delete them. By clicking on the name the style/configuration will be available for editing.
 On addition/modification a table, as the one already being used for normal configuration, will be provided allowing selecting drawing order, layer, styles.
-#### UI Mock
+##### UI Mock
 ![](https://github.com/taba90/images/blob/master/LayerGroupStyle.png)
+
+#### Option 2
+The new UI component will show only a list of sequential table each one showing the style/configuration, each one allowing to select drawing order, layer and styles.
+##### UI Mock
+![](https://github.com/taba90/images/blob/master/LayerGroupStyle2.png)
+
+Option 2 looks the preferred way to implement the UI since this will make it simplier for the user, as well as code wise, to add multiple styles/configurations in a single session.
 
 ### REST Api
 
