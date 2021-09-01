@@ -29,7 +29,7 @@ We will indeed allow any OGC compliant client to choose among new sets of named 
 
 ## Proposal
 ### Configuration Changes
-We propose to add a new property as a List of LayerGroupStyle. A LayerGroupStyle will have a name and a list of layers and styles (each one applying to a layer). Eg.
+We propose to add a new property as a List of `LayerGroupStyle`. A `LayerGroupStyle` will have a name and a list of layers and styles (each one applying to a layer). Eg.
 
 ```
 public class LayerGroupStyle {
