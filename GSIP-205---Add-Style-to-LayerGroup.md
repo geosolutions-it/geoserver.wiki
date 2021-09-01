@@ -27,18 +27,49 @@ This proposal is for:
 The new feature will allow to make uniform the behaviour of layer and layer group, from a client point of view, with respect to the GetMap `styles ` parameter.
 We will indeed allow any OGC compliant client to choose among new sets of named styles in the capabilities document to get different views of a layer group through a GetMap operation.
 
-
 ## Proposal
 ### Configuration Changes
-We propose to add a new property as a List of LayerGroupStyle. A LayerGroupStyle will have a name and a list of layers and styles (each one applying to a layer). 
+We propose to add a new property as a List of LayerGroupStyle. A LayerGroupStyle will have a name and a list of layers and styles (each one applying to a layer). Eg.
+
+```
+public class LayerGroupStyle {
+   private String name;
+   private List<PublishedInfo> publishable;
+   private List<StyleInfo> styles;
+   ...
+}
+```
+
 The currently available list of layers and styles, defining a layer group, will be kept as the default, while the new ones will be used in case the styles parameter values match one of the named configuration. In this way we don't modify the existing properties constituting the LayerGroup representation.
  As a result `[LayerGroupInfo](https://github.com/geoserver/geoserver/blob/b76bba7178d3505cd45e318e659c3b32faee4b5e/src/main/src/main/java/org/geoserver/catalog/LayerGroupInfo.java#L17)`interface will need to be modified to add:
 * Getter and setter for the new property
-* New methods `layers(String styleName)` and `styles(String styleName)` in order to retrieve layers and styles according to a named configuration.
+* New methods `layers(String styleName)` and `styles(String styleName)` in order to retrieve layers and styles according to a named configuration. Eg.
+
+```
+public interface LayerGroupInfo extends PublishedInfo {
+  ...
+
+  List<LayerGroupStyle> getLayerGroupStyles();
+
+  void setLayerGroupStyles(List<LayerGroupStyle> styles);
+
+  List<PublishedInfo> getLayers(String groupStyleName);
+  
+  // get StylesInfo of contained layers
+  List<StyleInfo> getStyles(String groupStyleName);
+
+  List<LayerInfo> layers();
+
+  // all styles for rendering
+  List<StyleInfo> styles();
+  
+  ...
+}
+```
 
 Moreover modifications to the following classes are foreseen:
-
-* [XStreamPersister](https://github.com/geoserver/geoserver/blob/a07803b77257772501a309d6e7393b90f2cae8ac/src/main/src/main/java/org/geoserver/config/util/XStreamPersister.java) to handle the new configuration objects marshalling and unmarshalling.
+``
+* [XStreamPersister](https://github.com/geoserver/geoserver/blob/a07803b77257772501a309d6e7393b90f2cae8ac/src/main/src/main/java/org/geoserver/config/util/XStreamPersister.java) a new converter will be added to handle the new configuration object (`LayerGroupStyle`) marshalling and unmarshalling.
 * [GetMapKvpRequestReader](https://github.com/geoserver/geoserver/blob/c845b9d8702790f279bde9de042e3b3e7ec64bf0/src/wms/src/main/java/org/geoserver/wms/map/GetMapKvpRequestReader.java#L520) to resolve the style names to the proper group style/configuration.
 * [LayerGroupHandler](https://github.com/geoserver/geoserver/blob/4b6bcccb5157923d561cdbe52d1aa1f0d1774cf1/src/main/src/main/java/org/geoserver/catalog/LayerGroupHelper.java#L40) addition of some utility methods to retrieve the layers and styles from a configuration.
 * WMS GetCapabilities translators will be modified to list the named configurations as styles of a layer group.
