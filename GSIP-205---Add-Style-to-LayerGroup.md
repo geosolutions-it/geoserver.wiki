@@ -52,16 +52,18 @@ public interface LayerGroupInfo extends PublishedInfo {
   List<LayerGroupStyle> getLayerGroupStyles();
 
   void setLayerGroupStyles(List<LayerGroupStyle> styles);
-
+  
+  // return publishable objects
   List<PublishedInfo> getLayers(String groupStyleName);
   
   // get StylesInfo of contained layers
   List<StyleInfo> getStyles(String groupStyleName);
 
-  List<LayerInfo> layers();
+  // return only layers expanding contained groups if present
+  List<LayerInfo> layers(String groupStyleName);
 
   // all styles for rendering
-  List<StyleInfo> styles();
+  List<StyleInfo> styles(String groupStyleName);
   
   ...
 }
