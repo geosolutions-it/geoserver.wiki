@@ -53,7 +53,7 @@ public class LayerGroupStyle {
 ```
 
 The currently available list of layers and styles, defining a layer group, will be kept as the default, while the new ones will be used in case the styles parameter values match one of the named configuration. In this way we don't modify the existing properties constituting the LayerGroup representation.
- As a result `[LayerGroupInfo](https://github.com/geoserver/geoserver/blob/b76bba7178d3505cd45e318e659c3b32faee4b5e/src/main/src/main/java/org/geoserver/catalog/LayerGroupInfo.java#L17)`interface will need to be modified to add:
+ As a result [LayerGroupInfo](https://github.com/geoserver/geoserver/blob/b76bba7178d3505cd45e318e659c3b32faee4b5e/src/main/src/main/java/org/geoserver/catalog/LayerGroupInfo.java#L17) interface will need to be modified to add:
 * Getter and setter for the new property
 * New methods `layers(String styleName)` and `styles(String styleName)` in order to retrieve layers and styles according to a named configuration. Eg.
 
