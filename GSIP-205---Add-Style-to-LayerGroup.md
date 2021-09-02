@@ -24,7 +24,7 @@ This proposal is for:
 * [ ] Deferred
 
 ### Motivation
-The new feature will allow a uniform behaviour of layers and layer groups, from a client point of view, with respect to the GetMap `styles` parameter.
+The new feature will allow for uniform behaviour of layers and layer groups, from a client point of view, with respect to the WMS `styles` parameter.
 We will indeed allow any OGC compliant client to choose among new sets of named styles in the capabilities document to get different views of a layer group.
 
 ## Proposal
