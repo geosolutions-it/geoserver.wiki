@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a proposal for adding a the possibility to configure a fixed list or interval of Time/Elevation dimensions as a new Presentation Mode on the LayerConfiguration page. The new functionality comes from the possibility to improve the performance on GetCapabilities request when dealing with large dataset: multiple queries are indeed performed to the datasource to request the unique values of time for presentation mode LIST and to compute the MAX and MIN for INTERVAL modes. Allowing to specify a fixed date range or list of values will cause a performance improvement for all the GetCapabilities request dealing with the Dimension values.
+This is a proposal for adding a the possibility to configure a fixed list or interval of Time/Elevation dimensions on the LayerConfiguration page. The new functionality will give the possibility to improve the performance of GetCapabilities request when dealing with large dataset: multiple queries are indeed performed to the datasource to request the unique values of time for presentation mode LIST and to compute the MAX and MIN for INTERVAL modes. Allowing to specify a fixed date range or list of values will cause a performance improvement for all the GetCapabilities request dealing with the Dimension values.
 
 ### Proposed By
 
@@ -48,7 +48,7 @@ public class DimensionInfo {
 ```
 The two method will then be implemented in the `ResourceInfoImpl`and in the `VectorCustomDimensionEntry`classes.
 
-The new property will be represented on the UI from a TextArea hidden by default that can be optional used to provide fixed dimensions as a list of comma separated values for all the three different presentation mode **List**, **Continuos interval** and **Interval and Resolution**. 
+The new property will be represented on the UI from a TextArea hidden by default that can be optionally used to provide fixed dimensions as a list of comma separated values for all the three different presentation mode **List**, **Continuos interval** and **Interval and Resolution**. 
 
 ![Mock of fixed Dimension value](https://user-images.githubusercontent.com/46672505/148935330-7affd576-5ab5-447e-804c-dd7663540db8.png)
 
@@ -68,12 +68,8 @@ Moreover changes in the following classes are foreseen:
 * [the Dimension class](https://github.com/geoserver/geoserver/blob/723435effb36b051710e504c8a80c9e68685629a/src/extension/wmts-multi-dimensional/src/main/java/org/geoserver/gwc/wmts/dimensions/Dimension.java#L313) in the wmts-multidimensional extension will be modified to retrieve domain values from the fixed string in the DimensionInfo.
 
 
-
-
-
-
 ### Backwards Compatibility
-Even if a core configuration object will be modified, the new configuration property will be optional, thus the modification is backward compatible.
+Even if a core configuration object will be modified, the new configuration property will be optional, thus the modification is addittive and is backward compatible.
 
 ## Feedback
 
