@@ -1,4 +1,4 @@
-# GSIP 205 - Add a Fixed Presentation Mode to Layer Dimension Configuration
+# GSIP 205 - Add the possibility to use fixed values in Capabilites for Dimension metadata
 
 ## Overview
 
