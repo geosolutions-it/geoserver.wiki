@@ -2,7 +2,8 @@
 
 ## Overview
 
-This is a proposal for adding a the possibility to configure a fixed list or interval of Time/Elevation dimensions on the LayerConfiguration page. The new functionality will give the possibility to improve the performance of GetCapabilities request when dealing with large dataset: multiple queries are indeed performed to the datasource to request the unique values of time for presentation mode LIST and to compute the MAX and MIN for INTERVAL modes. Allowing to specify a fixed date range or list of values will cause a performance improvement for all the GetCapabilities request dealing with the Dimension values.
+This is a proposal adding the ability to configure a fixed list of Time/Elevation dimension values on the LayerConfiguration page. 
+The new functionality improves the performance of GetCapabilities request when dealing with large datasets with mostly static dimension values: currently multiple queries are performed to the datasource to get the values for the list presentation mode, or getting the MAX and MIN for the INTERVAL mode. Specifying a fixed date range or list of values will eliminate them, providing a performance improvement for all the GetCapabilities requests.
 
 ### Proposed By
 
@@ -22,18 +23,18 @@ This proposal is for:
 * [ ] Deferred
 
 ### Motivation
-The new feature will cause a singificant performance improvement for all the GetCapabilities requests dealing with the dimension informations, expecially in case of large dataset since no datasource querying will be needed to retrieve min/max or unique values.
+The new feature will cause a significant performance improvement for all the GetCapabilities requests dealing with the dimension informations, expecially in case of large dataset with mostly static dimension values (since no datasource querying will be needed to retrieve min/max or unique values). The REST API can be used to update the list of values whenever a significant change occurs in the data source.
 
 ## Proposal
 ### Configuration Changes
-We propose to add a new property as a `String` to hold the fixed dimension value to the DimensionInfo interface. New interface methods will have a default implementation to not break eventually existing implementations.
+We propose to add a new property as a `String` to hold the fixed dimension value to the DimensionInfo interface (can be any valid expression for the capabilities document). New interface methods will have a default implementation to avoid breaking potential implementations outside the GeoServer core.
 
 ```
 public class DimensionInfo {
    ...
 
    /**
-     * Returns a string specifying a list of comma separated fixed time or elevation values.
+     * Returns a string specifying a list of comma-separated fixed time or elevation values.
      * @return
      */
     default String getFixedDimensionValue(){
@@ -41,20 +42,20 @@ public class DimensionInfo {
     }
 
     /**
-     * Allows setting a list of fixed dimension values as a list of comma separated fixed time or elevation values.
+     * Allows setting a list of fixed dimension values as a list of comma-separated fixed time or elevation values.
      */
     default void setFixedDimensionValue(String fixedDimensionValue){}
 }
 ```
-The two method will then be implemented in the `ResourceInfoImpl`and in the `VectorCustomDimensionEntry`classes.
+The two methods will then be implemented in the `ResourceInfoImpl`and in the `VectorCustomDimensionEntry`classes.
 
-The new property will be represented on the UI from a TextArea hidden by default that can be optionally used to provide fixed dimensions as a list of comma separated values for all the three different presentation mode **List**, **Continuos interval** and **Interval and Resolution**. 
+The new property will be represented on the UI from a TextArea, hidden by default, that can be optionally used to provide fixed values for all the three different presentation mode **List**, **Continuos interval** and **Interval and Resolution**. 
 
 ![Mock of fixed Dimension value](https://user-images.githubusercontent.com/46672505/148935330-7affd576-5ab5-447e-804c-dd7663540db8.png)
 
-The string passed will be validated to be a valid time or elevation value and as well to be consistent with the selected presentation mode. It will be clearly documented that no validation will be applied to check that the fixed dimension string matches the actual data and that the user should be the one taking care of providing/keeping a list/interval of values aligned with the ones in the dataset. 
+The string passed will be validated to be a valid time or elevation value and as well to be consistent with the selected presentation mode. It will be clearly documented that no validation will be applied to check that the fixed dimension string matches the actual data, and that the user should be taking care of providing/keeping the values aligned with the ones in the dataset. In particular, the implementation will focus on GetCapabilities only, while the GetMap/GetFeatureInfo operation will keep on accessing the data source if needed (e.g., for nearest match).
 
-Moreover changes in the following classes are foreseen:
+Moreover, changes in the following classes are foreseen:
 
 * WMS class will be modified to be able to [get the values using the fixed string if present](https://github.com/geoserver/geoserver/blob/6271215f3acd462b51eb11227e495db663f5c1d7/src/wms/src/main/java/org/geoserver/wms/WMS.java#L1766).
 
@@ -69,7 +70,7 @@ Moreover changes in the following classes are foreseen:
 
 
 ### Backwards Compatibility
-Even if a core configuration object will be modified, the new configuration property will be optional, thus the modification is addittive and is backward compatible.
+Even if a core configuration object will be modified, the new configuration property will be optional, the modification is additive and thus backwards compatible.
 
 ## Feedback
 
