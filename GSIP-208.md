@@ -1,9 +1,9 @@
-# GSIP 205 - Add the possibility to use fixed values in Capabilites for Dimension metadata
+# GSIP 205 - Add the possibility to use fixed values in Capabilities for Dimension metadata
 
 ## Overview
 
 This is a proposal adding the ability to configure a fixed list of Time/Elevation dimension values on the LayerConfiguration page. 
-The new functionality improves the performance of GetCapabilities request when dealing with large datasets with mostly static dimension values: currently multiple queries are performed to the datasource to get the values for the list presentation mode, or getting the MAX and MIN for the INTERVAL mode. Specifying a fixed date range or list of values will eliminate them, providing a performance improvement for all the GetCapabilities requests.
+The new functionality improves the performance of GetCapabilities requests when dealing with large datasets with mostly static dimension values: currently, multiple queries are performed to the data source to get the values for the list presentation mode or getting the MAX and MIN for the INTERVAL mode. Specifying a fixed date range or list of values will eliminate them, providing a performance improvement for all the GetCapabilities requests.
 
 ### Proposed By
 
@@ -23,7 +23,7 @@ This proposal is for:
 * [ ] Deferred
 
 ### Motivation
-The new feature will cause a significant performance improvement for all the GetCapabilities requests dealing with the dimension informations, expecially in case of large dataset with mostly static dimension values (since no datasource querying will be needed to retrieve min/max or unique values). The REST API can be used to update the list of values whenever a significant change occurs in the data source.
+The new feature will cause a significant performance improvement for all the GetCapabilities requests dealing with the dimension information, especially in the case of larger datasets with mostly static dimension values (since no data source querying will be needed to retrieve min/max or unique values). The REST API can be used to update the list of values whenever a significant change occurs in the data source.
 
 ## Proposal
 ### Configuration Changes
@@ -49,11 +49,11 @@ public class DimensionInfo {
 ```
 The two methods will then be implemented in the `ResourceInfoImpl`and in the `VectorCustomDimensionEntry`classes.
 
-The new property will be represented on the UI from a TextArea, hidden by default, that can be optionally used to provide fixed values for all the three different presentation mode **List**, **Continuos interval** and **Interval and Resolution**. 
+The new property will be represented on the UI from a TextArea, hidden by default, that can be optionally used to provide fixed values for all the three different presentation modes **List**, **Continuos interval**, and **Interval and Resolution**. 
 
 ![Mock of fixed Dimension value](https://user-images.githubusercontent.com/46672505/148935330-7affd576-5ab5-447e-804c-dd7663540db8.png)
 
-The string passed will be validated to be a valid time or elevation value and as well to be consistent with the selected presentation mode. It will be clearly documented that no validation will be applied to check that the fixed dimension string matches the actual data, and that the user should be taking care of providing/keeping the values aligned with the ones in the dataset. In particular, the implementation will focus on GetCapabilities only, while the GetMap/GetFeatureInfo operation will keep on accessing the data source if needed (e.g., for nearest match).
+The string passed will be validated to be a valid time or elevation value and as well to be consistent with the selected presentation mode. It will be clearly documented that no validation will be applied to check that the fixed dimension string matches the actual data and that the user should be taking care of providing/keeping the values aligned with the ones in the dataset. In particular, the implementation will focus on GetCapabilities only, while the GetMap/GetFeatureInfo operation will keep on accessing the data source if needed (e.g., for the nearest match).
 
 Moreover, changes in the following classes are foreseen:
 
@@ -66,11 +66,11 @@ Moreover, changes in the following classes are foreseen:
 
 * [WCSDimensionHelper in WCS2_0 package](https://github.com/geoserver/geoserver/blob/a634daa9f243c818e1e7ae8ea3504f803676aa19/src/wcs2_0/src/main/java/org/geoserver/wcs2_0/response/WCSDimensionsHelper.java), see also the [GMLTransformer](https://github.com/geoserver/geoserver/blob/0f3672620436a685b29c8f0f5c3348e04a8aca75/src/wcs2_0/src/main/java/org/geoserver/wcs2_0/response/GMLTransformer.java#L291).
 
-* [the Dimension class](https://github.com/geoserver/geoserver/blob/723435effb36b051710e504c8a80c9e68685629a/src/extension/wmts-multi-dimensional/src/main/java/org/geoserver/gwc/wmts/dimensions/Dimension.java#L313) in the wmts-multidimensional extension will be modified to retrieve domain values from the fixed string in the DimensionInfo.
+* [The Dimension class](https://github.com/geoserver/geoserver/blob/723435effb36b051710e504c8a80c9e68685629a/src/extension/wmts-multi-dimensional/src/main/java/org/geoserver/gwc/wmts/dimensions/Dimension.java#L313) in the wmts-multidimensional extension will be modified to retrieve domain values from the fixed string in the DimensionInfo.
 
 
 ### Backwards Compatibility
-Even if a core configuration object will be modified, the new configuration property will be optional, the modification is additive and thus backwards compatible.
+Even if a core configuration object will be modified, the new configuration property will be optional, the modification is additive and thus backward compatible.
 
 ## Feedback
 
