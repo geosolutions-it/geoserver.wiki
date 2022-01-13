@@ -1,4 +1,4 @@
-# GSIP 205 - Add the possibility to use fixed values in Capabilities for Dimension metadata
+# GSIP 208 - Add the possibility to use fixed values in Capabilities for Dimension metadata
 
 ## Overview
 
